@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://paper-hub-7ke.pages.dev/sitemap.xml

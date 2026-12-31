@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="google-site-verification"
+          content="google-site-verification: google81af8b98b333e8a0.html">
+
+    <title>Paper Hub - தமிழ் மொழி வினாத்தாள் தளம்</title>
+
+    <meta name="description"
+          content="Paper Hub is a free educational paper library for Sri Lankan students. Find Tamil, Maths, Science and other school examination papers.">
+
+    <meta name="keywords"
+          content="Paper Hub, Sri Lanka Past Papers, Tamil Past Papers, Grade 1 Papers, Grade 9 Papers, O/L Papers, A/L Papers">
+
+    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="/manifest.json">
+
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Paper Hub">
+
+    <link rel="icon" href="paperhub.png">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="colorful-bg"></div>
+
+    <!-- Header -->
+    <header class="liquid-glass navbar">
+
+        <div class="nav-container">
+
+            <div class="logo-box"
+                 onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <div>
+                    <h1>Paper Hub</h1>
+                    <span class="badge-tamil">தமிழ் மொழி மூலம்</span>
+                </div>
+
+            </div>
+
+            <div class="nav-actions">
+<select id="languageSelector"
+        class="language-selector"
+        aria-label="Select Language"
+        onchange="changeLanguage(this.value)">
+
+    <option value="ta" selected>🇱🇰 தமிழ்</option>
+    <option value="en">🇬🇧 English</option>
+    <option value="si">🇱🇰 සිංහල</option>
+
+</select>
+
+
+
+                <a href="https://wa.me/94760116061?text=வணக்கம்%20Paper%20Hub,%20எனக்கு%20ஒரு%20உதவி%20/%20Report%20அனுப்ப%20வேண்டும்"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-liquid-wa">
+
+                    <span class="wa-icon-glow">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </span>
+
+                    <span>தொடர்பு / Report</span>
+
+                </a>
+
+                <button type="button"
+                        id="authBtn"
+                        class="btn-glass btn-primary"
+                        onclick="openAuthModal()">
+
+                    <i class="fa-solid fa-user-astronaut"></i>
+
+                    <span id="authBtnText">Login</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Front Page -->
+    <main class="container">
+
+        <section class="hero liquid-glass spring-in">
+
+            <span class="pill-tag">
+                தரம் 1 முதல் தரம் 13 வரை
+            </span>
+
+            <h2>
+                கடந்தகால வினாத்தாள்
+                <span class="gradient-text">Paper Hub</span>
+            </h2>
+
+            <p>
+                தரம் வாரியாகத் தொகுக்கப்பட்டுள்ள பல்வேறு வினாத்தாள்களை
+                ஒரே இடத்தில் அணுகுங்கள். உங்கள் தரத்தைத் தேர்ந்தெடுத்து
+                கற்றலைத் தொடருங்கள்.
+            </p>
+
+        </section>
+
+
+        <!-- Grade Cards -->
+        <section class="grades-section">
+
+            <div class="section-head">
+
+                <h3>
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    உங்கள் வகுப்பைத் தேர்ந்தெடுக்கவும்
+                </h3>
+
+                <span class="info-pill liquid-glass-inner">
+                    Paper - Hub
+                </span>
+
+            </div>
+
+            <div class="grades-grid" id="gradesGrid">
+                <!-- Populated by script.js -->
+            </div>
+
+        </section>
+
+        <!-- Learning Resources -->
+        <section class="hub-resources-section">
+            <div class="section-head">
+                <h3><i class="fa-solid fa-book-open"></i> கற்றல் வளங்கள்</h3>
+                <span class="info-pill liquid-glass-inner">Learn • Practise • Achieve</span>
+            </div>
+            <div class="hub-resources-grid">
+                <a class="hub-resource-card hub-guides" href="guides.html">
+                    <span class="hub-resource-icon"><i class="fa-solid fa-compass"></i></span>
+                    <span class="hub-resource-copy"><strong>வழிகாட்டி</strong><small>வழிகாட்டிகள் மற்றும் கற்றல் உதவிகள்</small></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square hub-resource-arrow"></i>
+                </a>
+                <a class="hub-resource-card hub-notes" href="self-notes.html">
+                    <span class="hub-resource-icon"><i class="fa-solid fa-book-bookmark"></i></span>
+                    <span class="hub-resource-copy"><strong>Short Notes</strong><small>பாடக்குறிப்புகள் மற்றும் சுருக்கங்கள்</small></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square hub-resource-arrow"></i>
+                </a>
+                <a class="hub-resource-card hub-worksheets" href="worksheets.html">
+                    <span class="hub-resource-icon"><i class="fa-solid fa-file-circle-check"></i></span>
+                    <span class="hub-resource-copy"><strong>Worksheets</strong><small>பயிற்சித்தாள்கள் மற்றும் அலகுகள்</small></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square hub-resource-arrow"></i>
+                </a>
+                <a class="hub-resource-card hub-exams" href="grade5-exam.html">
+                    <span class="hub-resource-icon"><i class="fa-solid fa-laptop-file"></i></span>
+                    <span class="hub-resource-copy"><strong>Grade 5 Online Exam</strong><small>இணையவழிப் பயிற்சிப் பரீட்சைகள்</small></span>
+                    <i class="fa-solid fa-arrow-up-right-from-square hub-resource-arrow"></i>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/94760116061?text=வணக்கம்%20Paper%20Hub%20Admin,%20நான்%20Report%20/%20தொடர்பு%20கொள்கிறேன்."
+       target="_blank"
+       rel="noopener noreferrer"
+       class="floating-wa-glass"
+       title="WhatsApp உதவி மற்றும் புகார்">
+
+        <span class="wa-bubble-icon">
+            <i class="fa-brands fa-whatsapp"></i>
+        </span>
+
+        <div class="wa-text-box">
+
+            <span class="wa-label">உதவி / Report</span>
+
+            <span class="wa-num">+94 76 011 6061</span>
+
+        </div>
+
+    </a>
+
+
+    <!-- Footer -->
+    <footer class="liquid-glass footer">
+
+
+
+
+        <p>
+            தொடர்புகளுக்கும் உதவிகளுக்கும்:
+            <a href="https://wa.me/94760116061"
+               target="_blank"
+               rel="noopener noreferrer">
+                +94 76 011 6061
+            </a>
+        </p>
+
+        © 2026 <strong>Paper Hub</strong>.
+        All Rights Reserved.
+        Designed & Developed by
+        <a href="shaarif/index.html"
+           target="_blank"
+           rel="noopener noreferrer">
+            Shaarif
+        </a>
+        <div class="policy-links">
+    <a href="policies/privacy.html">Privacy Policy</a>
+    <span>·</span>
+    <a href="policies/terms.html">Terms & Conditions</a>
+    <span>·</span>
+    <a href="policies/refund.html">Refund Policy</a>
+</div>
+
+    </footer>
+
+
+    <!-- Login Modal -->
+    <div id="authModal"
+         class="modal-overlay"
+         onclick="handleBackdropClick(event, 'authModal')">
+
+        <div class="modal-box liquid-glass spring-in">
+
+            <button type="button"
+                    class="close-modal"
+                    onclick="closeModal('authModal')">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <div class="modal-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <h3 id="authTitle">
+                Paper Hub Log-in to account
+            </h3>
+
+            <p class="modal-sub">
+                Log-in using your Google account.
+            </p>
+
+
+            <!-- Google Login -->
+            <div class="login-card">
+
+                <button type="button"
+                        class="google-btn"
+                        id="googleLogin">
+
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                         alt="Google">
+
+                    Continue with Google
+
+                </button>
+
+                <div id="message"></div>
+
+            </div>
+
+
+            <!-- Email Login -->
+            <form id="authForm" onsubmit="handleAuth(event)">
+
+                <div class="input-group">
+
+                    <label for="authEmail">Email</label>
+
+                    <input type="email"
+                           id="authEmail"
+                           required
+                           placeholder="student@example.com">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label for="authPassword">Password</label>
+
+                    <input type="password"
+                           id="authPassword"
+                           required
+                           placeholder="••••••••">
+
+                </div>
+
+                <button type="submit"
+                        class="btn-glass btn-primary full-width"
+                        id="authSubmitBtn">
+
+                    Login
+
+                </button>
+
+            </form>
+
+
+            <div class="auth-switch">
+
+                <span id="authSwitchText">
+                    Are you a new User?
+                </span>
+
+                <button type="button"
+                        onclick="toggleAuthMode()"
+                        id="authSwitchBtn">
+
+                    Create a new Account
+
+                </button>
+
+            </div>
+
+
+            <!-- User Profile -->
+            <div id="userProfileBox"
+                 style="display:none; text-align:center;">
+
+                <p id="loggedUserEmail"
+                   class="user-email-badge"></p>
+
+                <button type="button"
+                        class="btn-glass btn-danger full-width"
+                        onclick="handleLogout()">
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Google Login Script -->
+    <script>
+    (function () {
+
+        const SUPABASE_URL =
+            "https://yemiblpqmoqaljvwwrub.supabase.co";
+
+        const SUPABASE_ANON_KEY =
+            "sb_publishable_pfkyXhX-t4zlswAYeJxcMg_SzTwztuv";
+
+        const client = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_ANON_KEY
+        );
+
+        const button = document.getElementById("googleLogin");
+        const message = document.getElementById("message");
+
+        button.addEventListener("click", async function () {
+
+            button.disabled = true;
+            message.textContent = "Connecting to Google...";
+
+            const { error } = await client.auth.signInWithOAuth({
+
+                provider: "google",
+
+                options: {
+                    redirectTo:
+                        window.location.origin +
+                        window.location.pathname
+                }
+
+            });
+
+            if (error) {
+
+                message.textContent = error.message;
+                button.disabled = false;
+
+            }
+
+        });
+
+    })();
+    </script>
+
+
+    <!-- Main Application Scripts -->
+    <script src="app.js"></script>
+    <script src="script.js"></script>
+
+
+    <!-- Service Worker: Register Once -->
+    <script>
+    if ("serviceWorker" in navigator) {
+
+        window.addEventListener("load", function () {
+
+            navigator.serviceWorker.register("/service-worker.js")
+                .then(function () {
+                    console.log("Paper Hub PWA Ready");
+                })
+                .catch(function (error) {
+                    console.error("PWA Error:", error);
+                });
+
+        });
+
+    }
+    </script>
+
+<script>
+function changeLanguage(language) {
+    const pages = {
+        ta: "index.html",
+        en: "languages/English/eng.html",
+        si: "languages/Sinhala/sin.html"
+    };
+
+    if (pages[language]) {
+        window.location.href = pages[language];
+    }
+}
+</script>
+
+
+</body>
+</html>

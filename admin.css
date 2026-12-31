@@ -1,0 +1,441 @@
+* {
+  box-sizing: border-box;
+  touch-action: manipulation;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #0f172a;
+  min-height: 100vh;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(56, 189, 248, 0.36), transparent 42%),
+    radial-gradient(circle at 92% 14%, rgba(168, 85, 247, 0.28), transparent 44%),
+    radial-gradient(circle at 82% 88%, rgba(251, 146, 60, 0.26), transparent 46%),
+    radial-gradient(circle at 18% 88%, rgba(45, 212, 191, 0.32), transparent 46%),
+    linear-gradient(155deg, #f0f9ff 0%, #fdf4ff 48%, #ecfeff 100%);
+}
+
+.app-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Colorful Light Liquid Glass Panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 22px;
+  box-shadow:
+    0 12px 30px rgba(30, 41, 59, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Auth Gate */
+.auth-wrapper {
+  min-height: calc(100vh - 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+}
+
+.brand-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.lock-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #7c3aed;
+  background: rgba(237, 233, 254, 0.9);
+  border: 1px solid rgba(196, 181, 253, 0.8);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px;
+  margin: 14px 0 16px;
+  border-radius: 14px;
+  background: rgba(241, 245, 249, 0.85);
+  border: 1px solid rgba(203, 213, 225, 0.75);
+}
+
+.tab-btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #ffffff;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-badge {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0284c7, #2563eb, #7c3aed);
+}
+
+.topbar h1,
+.auth-card h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.subtitle {
+  margin: 3px 0 0 0;
+  font-size: 13.5px;
+  color: #475569;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(330px, 420px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.panel-card {
+  padding: 18px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.pill-tag {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.95), rgba(243, 232, 255, 0.95));
+  color: #1d4ed8;
+  border: 1px solid rgba(147, 197, 253, 0.75);
+}
+
+.paper-form,
+.paid-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field label {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #1e293b;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 16px;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(186, 230, 253, 0.95);
+  border-radius: 12px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #2563eb;
+}
+
+.hidden {
+  display: none;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.full-btn {
+  width: 100%;
+}
+
+.btn {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  transition: transform 0.12s ease, background-color 0.14s ease;
+  will-change: transform;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.88);
+  color: #0f172a;
+}
+
+.btn-glass:hover:not(:disabled) {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-danger-soft {
+  background: rgba(254, 226, 226, 0.92);
+  color: #b91c1c;
+}
+
+.btn-danger-soft:hover:not(:disabled) {
+  background: #dc2626;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-delete {
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(254, 202, 202, 0.9);
+  background: rgba(254, 226, 226, 0.92);
+  color: #b91c1c;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.btn-delete:hover:not(:disabled) {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.status-banner {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #065f46;
+  background: rgba(209, 250, 229, 0.9);
+  border: 1px solid rgba(110, 231, 183, 0.8);
+}
+
+.status-banner.error {
+  color: #991b1b;
+  background: rgba(254, 226, 226, 0.92);
+  border-color: rgba(252, 165, 165, 0.85);
+}
+
+.status-banner.warning {
+  color: #92400e;
+  background: rgba(254, 243, 199, 0.95);
+  border-color: rgba(252, 211, 77, 0.9);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 11px 10px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  vertical-align: middle;
+}
+
+th {
+  font-weight: 700;
+  color: #1e293b;
+  background: linear-gradient(90deg, rgba(224, 242, 254, 0.85), rgba(243, 232, 255, 0.85));
+  white-space: nowrap;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: rgba(240, 249, 255, 0.85);
+}
+
+.paper-sub {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0284c7;
+}
+
+.badge-free,
+.badge-paid {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-free {
+  background: rgba(209, 250, 229, 0.92);
+  color: #065f46;
+}
+
+.badge-paid {
+  background: rgba(254, 243, 199, 0.94);
+  color: #92400e;
+}
+
+.link-chip {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2563eb;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link-chip:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  .auth-wrapper {
+    min-height: calc(100vh - 24px);
+  }
+
+  .auth-card,
+  .panel-card,
+  .topbar {
+    padding: 14px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .topbar-actions .btn,
+  .form-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .field input,
+  .field select {
+    font-size: 16px;
+    padding: 11px 12px;
+  }
+}

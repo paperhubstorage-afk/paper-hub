@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Paper Hub — Admin Access & Dashboard</title>
+  <link rel="stylesheet" href="admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Admin Register / Login Gate (Logged-in இல்லாத வரை இது மட்டுமே தெரியும்) -->
+    <section id="authGate" class="auth-wrapper" aria-label="Admin Authentication">
+      <div class="glass-panel auth-card">
+        <div class="brand-row">
+          <span class="brand-badge">PAPER HUB ADMIN</span>
+          <span class="lock-pill">Admin Only</span>
+        </div>
+
+        <h1 id="authHeading">Admin Login</h1>
+        <p id="authSubtext" class="subtitle">
+          நிர்வாகப் பலகத்தைத் திறக்க Admin கணக்கில் உள்நுழையவும்.
+        </p>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="tab-btn active" id="showLoginTab">Login</button>
+          <button type="button" class="tab-btn" id="showRegisterTab">Register Admin</button>
+        </div>
+
+        <form id="authForm" class="paper-form">
+          <div class="field">
+            <label for="adminEmailInput">Admin மின்னஞ்சல் (Email)</label>
+            <input type="email" id="adminEmailInput" placeholder="admin@paperhub.lk" required />
+          </div>
+
+          <div class="field">
+            <label for="adminPasswordInput">கடவுச்சொல் (Password)</label>
+            <input type="password" id="adminPasswordInput" minlength="6" placeholder="குறைந்தது 6 எழுத்துகள்" required />
+          </div>
+
+          <div id="confirmPasswordBox" class="field hidden">
+            <label for="adminConfirmPasswordInput">கடவுச்சொல்லை உறுதி செய்</label>
+            <input type="password" id="adminConfirmPasswordInput" minlength="6" placeholder="மீண்டும் கடவுச்சொல்" />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary full-btn" id="authSubmitBtn">உள்நுழைக (Login)</button>
+          </div>
+
+          <div id="authStatus" class="status-banner hidden" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Protected Admin Dashboard (Login ஆன பிறகு மட்டுமே தெரியும்) -->
+    <div id="adminDashboard" class="hidden">
+      <header class="glass-panel topbar">
+        <div class="brand">
+          <span class="brand-badge">PAPER HUB</span>
+          <div>
+            <h1>நிர்வாகப் பலகம்</h1>
+            <p id="adminUserLabel" class="subtitle">Admin கணக்கு இணைக்கப்பட்டுள்ளது</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-glass" id="refreshBtn">பட்டியலைப் புதுப்பி</button>
+          <button type="button" class="btn btn-danger-soft" id="logoutBtn">வெளியேறு</button>
+        </div>
+      </header>
+
+      <main class="workspace-grid">
+        <!-- Paper Adding -->
+        <section class="glass-panel panel-card" aria-label="Paper Adding">
+          <div class="panel-head">
+            <h2>Paper Adding</h2>
+            <span class="pill-tag">புதிய வினாத்தாள்</span>
+          </div>
+
+          <form id="paperForm" class="paper-form">
+            <div class="field">
+              <label for="gradeInput">1. தரம் (Grade)</label>
+              <select id="gradeInput" required>
+                <option value="1">தரம் 1</option>
+                <option value="2">தரம் 2</option>
+                <option value="3">தரம் 3</option>
+                <option value="4">தரம் 4</option>
+                <option value="5">தரம் 5</option>
+                <option value="6">தரம் 6</option>
+                <option value="7">தரம் 7</option>
+                <option value="8">தரம் 8</option>
+                <option value="9">தரம் 9</option>
+                <option value="10" selected>தரம் 10</option>
+                <option value="11">தரம் 11</option>
+                <option value="12">தரம் 12</option>
+                <option value="13">தரம் 13</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="termInput">2. தவணை (Term)</label>
+              <select id="termInput" required>
+                <option value="1ஆம் தவணை">1ஆம் தவணை</option>
+                <option value="2ஆம் தவணை">2ஆம் தவணை</option>
+                <option value="3ஆம் தவணை">3ஆம் தவணை</option>
+                <option value="விசேட தொகுப்பு">விசேட தொகுப்பு</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="subjectInput">3. பாடம் (Subject)</label>
+              <input type="text" id="subjectInput" placeholder="எ.கா: கணிதம்" required />
+            </div>
+
+            <div class="field">
+              <label for="titleInput">4. வினாத்தாள் தலைப்பு (Title)</label>
+              <input type="text" id="titleInput" placeholder="எ.கா: தரம் 10 - 1ஆம் தவணை கணிதம் வினாத்தாள்" required />
+            </div>
+
+            <div class="field">
+              <label for="typeInput">5. இலவசம் / கட்டணம் (Free / Paid)</label>
+              <select id="typeInput">
+                <option value="free">இலவசம் (Free — Google Drive)</option>
+                <option value="paid">கட்டணம் (Paid — WhatsApp)</option>
+              </select>
+            </div>
+
+            <div id="freeDriveBox" class="field">
+              <label for="pdfUrlInput">Google Drive PDF இணைப்பு (Free)</label>
+              <input type="url" id="pdfUrlInput" placeholder="https://drive.google.com/file/d/..." required />
+            </div>
+
+            <div id="paidFieldsBox" class="paid-group hidden">
+              <div class="field">
+                <label for="priceInput">கட்டணம் (Price - Rs.)</label>
+                <input type="number" id="priceInput" min="0" value="200" />
+              </div>
+
+              <div class="field">
+                <label for="whatsappUrlInput">WhatsApp இணைப்பு (Paid WhatsApp Link)</label>
+                <input type="url" id="whatsappUrlInput" placeholder="https://wa.me/947XXXXXXXX" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn">சேமிக்கவும்</button>
+              <button type="button" class="btn btn-glass" id="saveDraftBtn">Draft சேமி</button>
+              <button type="button" class="btn btn-glass" id="clearDraftBtn">Draft அழி</button>
+            </div>
+
+            <div id="statusMsg" class="status-banner hidden" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <!-- Paper Management -->
+        <section class="glass-panel panel-card" aria-label="Added Papers">
+          <div class="panel-head">
+            <h2>Added Papers</h2>
+            <span class="pill-tag" id="paperCountBadge">0 வினாத்தாள்கள்</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>தரம்</th>
+                  <th>தவணை</th>
+                  <th>பாடம் & தலைப்பு</th>
+                  <th>இலவசம் / கட்டணம்</th>
+                  <th>இணைப்பு</th>
+                  <th>செயல்</th>
+                </tr>
+              </thead>
+              <tbody id="papersTableBody">
+                <tr><td colspan="6">ஏற்றப்படுகிறது...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
